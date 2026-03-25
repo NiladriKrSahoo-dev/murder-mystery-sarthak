@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CASE FILES // DETECTIVE SARTHAK DAS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+:root{--red:#cc2200;--red-glow:#ff220055;--amber:#ffaa00;--green:#00ff88;--bg:#040608;--panel:#090c10;--border:#1a2020;--text:#8ab0a0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 60px;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.05) 3px,rgba(0,0,0,0.05) 4px);pointer-events:none;z-index:999;}
+@keyframes flicker{0%,100%{opacity:1}93%{opacity:0.88}94%{opacity:1}97%{opacity:0.92}98%{opacity:1}}
+body{animation:flicker 10s infinite;}
+.container{width:100%;max-width:720px;}
+.header{text-align:center;margin-bottom:32px;padding-top:16px;}
+.skull{font-size:48px;display:block;margin-bottom:12px;filter:drop-shadow(0 0 12px var(--red));animation:pulse 2.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 12px var(--red))}50%{filter:drop-shadow(0 0 28px var(--red)) drop-shadow(0 0 50px var(--red-glow))}}
+.site-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(16px,4vw,26px);color:var(--red);letter-spacing:4px;text-shadow:0 0 20px var(--red-glow);margin-bottom:6px;}
+.site-sub{font-size:11px;letter-spacing:3px;color:#334040;text-transform:uppercase;}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:20px 0;box-shadow:0 0 8px var(--red-glow);}
+.status{display:flex;gap:20px;font-size:11px;color:#334040;letter-spacing:2px;margin-bottom:28px;flex-wrap:wrap;}
+.status b{color:var(--amber);font-weight:normal;}
+.panel{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--red);padding:22px;margin-bottom:18px;}
+.panel-label{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;color:var(--red);margin-bottom:12px;text-transform:uppercase;}
+.case-title{font-family:'Orbitron',monospace;font-size:clamp(13px,3vw,19px);font-weight:700;color:#d0e8e0;margin-bottom:6px;line-height:1.3;}
+.case-meta{font-size:11px;color:#445050;letter-spacing:1px;margin-bottom:16px;}
+.case-summary{font-size:13px;line-height:1.9;color:#7a9890;border-top:1px solid var(--border);padding-top:14px;}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:20px;}
+.case-btn{background:var(--panel);border:1px solid var(--border);color:var(--text);font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:1px;padding:10px 4px;cursor:pointer;text-align:center;transition:all 0.2s;}
+.case-btn:hover{border-color:var(--amber);color:var(--amber);box-shadow:0 0 8px #ffaa0033;}
+.case-btn.active{border-color:var(--red);color:var(--red);background:#1a0500;box-shadow:0 0 12px var(--red-glow);}
+.case-btn.solved{border-color:#005533;color:var(--green);background:#001a0a;}
+.suspects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;}
+.suspect-card{background:#0a0e0c;border:1px solid var(--border);padding:14px;}
+.suspect-name{color:var(--amber);font-size:13px;margin-bottom:3px;text-transform:uppercase;letter-spacing:1px;}
+.suspect-role{color:#445050;font-size:11px;margin-bottom:6px;}
+.suspect-motive{color:#6a8880;font-size:11px;line-height:1.6;}
+.clue-item{padding:7px 0;border-bottom:1px solid #0f1818;font-size:12px;line-height:1.7;color:#7a9890;}
+.clue-item:last-child{border-bottom:none;}
+.input-panel{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--amber);padding:22px;margin-bottom:18px;}
+.input-label{display:block;font-size:11px;letter-spacing:3px;color:var(--amber);margin-bottom:12px;text-transform:uppercase;}
+.answer-input{width:100%;background:#040608;border:1px solid #1a2828;color:#d0e8e0;font-family:'Share Tech Mono',monospace;font-size:14px;padding:14px 16px;letter-spacing:2px;outline:none;margin-bottom:14px;transition:border-color 0.2s;}
+.answer-input:focus{border-color:var(--amber);box-shadow:0 0 8px #ffaa0022;}
+.answer-input::placeholder{color:#2a3838;}
+.submit-btn{background:transparent;border:1px solid var(--red);color:var(--red);font-family:'Orbitron',monospace;font-size:12px;letter-spacing:3px;padding:12px 28px;cursor:pointer;text-transform:uppercase;transition:all 0.2s;width:100%;}
+.submit-btn:hover{background:#1a0500;box-shadow:0 0 16px var(--red-glow);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.verdict{display:none;padding:22px;margin-bottom:18px;border:1px solid;animation:fadeIn 0.4s ease;}
+.verdict.correct{background:#001a0a;border-color:var(--green);border-left:3px solid var(--green);}
+.verdict.wrong{background:#1a0300;border-color:var(--red);border-left:3px solid var(--red);}
+.verdict-icon{font-size:28px;margin-bottom:8px;display:block;}
+.verdict-title{font-family:'Orbitron',monospace;font-size:14px;letter-spacing:3px;margin-bottom:10px;}
+.verdict.correct .verdict-title{color:var(--green);}
+.verdict.wrong .verdict-title{color:var(--red);}
+.verdict-text{font-size:13px;line-height:1.8;margin-bottom:10px;}
+.reveal-box{margin-top:14px;background:#040608;border:1px solid #1a2828;padding:14px;font-size:13px;line-height:1.9;}
+.reveal-box b{color:var(--amber);}
+.progress-panel{background:var(--panel);border:1px solid var(--border);padding:18px 22px;margin-bottom:28px;}
+.prog-label{font-size:11px;letter-spacing:3px;color:#445050;margin-bottom:10px;text-transform:uppercase;}
+.prog-bg{width:100%;height:4px;background:#0f1818;margin-bottom:8px;}
+.prog-fill{height:4px;background:linear-gradient(90deg,var(--red),var(--amber));transition:width 0.6s ease;box-shadow:0 0 8px var(--amber);}
+.prog-text{font-size:12px;color:var(--amber);}
+.footer{text-align:center;font-size:11px;color:#223030;letter-spacing:2px;margin-top:20px;}
+.sel-label{display:block;font-size:11px;letter-spacing:3px;color:var(--amber);margin-bottom:10px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="skull">☠</span>
+    <div class="site-title">DETECTIVE SARTHAK DAS</div>
+    <div class="site-sub">// Classified Case Terminal // 7 Open Files //</div>
+  </div>
+  <div class="divider"></div>
+  <div class="status">
+    <span>CLEARANCE: <b>LEVEL-7</b></span>
+    <span>AGENT: <b>S. DAS</b></span>
+    <span>STATUS: <b>ACTIVE</b></span>
+    <span>CLOSED: <b id="solvedCount">0</b>/7</span>
+  </div>
+  <div class="progress-panel">
+    <div class="prog-label">// Case Closure Progress</div>
+    <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="prog-text" id="progText">0 of 7 cases solved — Keep digging, Detective.</div>
+  </div>
+  <div style="margin-bottom:28px;">
+    <span class="sel-label">// Select Case File</span>
+    <div class="case-grid" id="caseGrid"></div>
+  </div>
+  <div id="caseDisplay"></div>
+  <div class="footer">// ALL CASE DATA IS CLASSIFIED // UNAUTHORIZED ACCESS IS PUNISHABLE //</div>
+</div>
+<script>
+const CASES=[
+{id:1,title:"THE RUINS OF DISTRICT 7",setting:"Abandoned Wall City — post-titan breach ruins",victim:"Commander Rell Harvik",victimRole:"Survey Corps Dispatch Officer",
+summary:"Three years after the titans breached Wall Maria, Detective Sarthak Das is called to the crumbling ruins of District 7. Commander Harvik's body is found inside a collapsed barracks — but there are no titan wounds. The death was staged. He was strangled with ODM gear wire, pulled tight from behind. Someone inside the Corps needed him silenced. Harvik had been compiling evidence against a soldier leaking patrol routes to a traitor faction outside the Walls. His final field log reads only: 'The betrayer walks among us — check the left boot.'",
+clues:["Boot mud matching the northern quarry — only one suspect had reason to visit there.","A torn Scout Regiment patch found beneath the body — missing from one suspect's uniform.","Harvik's personal log mentions the betrayer has a scar above the left eye.","A half-eaten ration bar near the body — a supply brand distributed only to junior-ranked officers."],
+suspects:[{name:"Anubhav",role:"Junior Scout",motive:"Harvik had compiled evidence of Anubhav selling patrol routes to a traitor faction. Desperate and cornered, he had everything to lose."},{name:"Niladri",role:"Supply Sergeant",motive:"Held master keys to every barracks. Claims he was on duty all night — but no one can confirm it."},{name:"Andy",role:"Veteran Soldier",motive:"Harboured a deep grudge — Harvik publicly demoted him in front of the entire regiment."},{name:"Ankush",role:"Corps Medic",motive:"Regularly treated Harvik and had access to confidential health and mission records."}],
+answer:"anubhav",explanation:"ANUBHAV is the killer. Northern quarry mud packed into his left boot heel proves he had been secretly meeting the traitor faction — exactly what Harvik's note pointed to. The torn patch missing from his uniform was found beneath the body. The junior-officer ration bar was from a batch only he had access to. He strangled Commander Harvik with ODM wire to destroy the evidence before it reached the Corps Commander."},
+
+{id:2,title:"COLD STORAGE — SUBLEVEL B",setting:"Umbrella Corp Cryogenic Lab — classified underground facility",victim:"Dr. Mara Svenn",victimRole:"Lead Virologist",
+summary:"Dr. Svenn is found dead inside a cryogenic pod she was never authorised to enter. Cause of death: exposure to a weaponised viral strain she herself designed. The facility was under full lockdown — only four personnel held remote override access. Someone let her into the pod, then sealed it shut from an external terminal. She had discovered a colleague was conducting illegal human trials using stolen samples and was preparing to report it. Before the cold took her, she scratched a single letter into the frosted glass of the pod door: 'N'.",
+clues:["The remote seal command was executed from Terminal 3 — assigned to a single suspect.","A lab coat with synthetic biological residue — not matching any logged experiment.","The sublevel access log shows an unscheduled entry 11 minutes before the body was found.","A personal locker contained a burner phone with encrypted messages referencing 'the shipment'."],
+suspects:[{name:"Niladri",role:"Systems Engineer",motive:"Dr. Svenn had discovered his illegal trial data and was hours away from reporting him to headquarters. Terminal 3 was his assigned workstation."},{name:"Andy",role:"Security Chief",motive:"Had full override access to all terminals. Was passed over for promotion in favour of Svenn."},{name:"Ankush",role:"Field Agent",motive:"Was caught smuggling biological samples out of the facility. Svenn had the evidence."},{name:"Anubhav",role:"Lab Technician",motive:"Owed a significant debt to a biotech black market. Could have sold the viral strain."}],
+answer:"niladri",explanation:"NILADRI killed Dr. Svenn. The letter she scratched into the glass — 'N' — was her dying accusation. Terminal 3, his personal workstation, was the source of the remote seal command. The burner phone found in his locker contained messages arranging the sale of illegal trial data. He had been running unauthorised human experiments and Dr. Svenn was the only person with proof."},
+
+{id:3,title:"THE UNDERGROUND CHURCH",setting:"Hidden cult compound — beneath a collapsed city district",victim:"Father Oshen Dray",victimRole:"Information Broker and Cult Leader",
+summary:"Father Dray ran an underground intelligence network — selling military secrets, royal family movements, and weapons stockpile locations to the highest bidder. He is found dead in his church basement, a blade buried in his chest, his coded ledger missing. The killer took only the ledger, leaving behind a bag of gold coins. Dray's assistant says he had been paranoid for days, whispering: 'They will come for what they paid for and didn't receive.' The blade wound is precise — not the work of a civilian.",
+clues:["The blade is military-issue — standard combat pattern, not available to civilians.","A military insignia button found near the body — missing from one suspect's coat.","Dray's assistant identified a voice matching one suspect arguing with Dray the night before.","One suspect's fingerprints were lifted from the altar candle holder beside the body."],
+suspects:[{name:"Andy",role:"Military Intelligence Agent",motive:"Had paid Dray a large sum for a weapons manifest that was never delivered. Came to reclaim it — or eliminate the problem."},{name:"Ankush",role:"Royal Family Aide",motive:"The missing ledger contained documented evidence of royal corruption he was deeply involved in."},{name:"Niladri",role:"Underground Smuggler",motive:"Dray owed him a cut from a failed arms deal that went cold."},{name:"Anubhav",role:"Civilian Informant",motive:"Terrified that Dray would sell his identity to enemy agents."}],
+answer:"andy",explanation:"ANDY is the killer. The military-issue blade, the insignia button missing from his coat, his fingerprints on the altar candle holder, and Dray's assistant placing his voice at the scene the night before — every thread leads to him. He had paid Dray for a weapons shipment manifest that was sold to a rival buyer. He came to reclaim it and silenced Dray permanently to cover the unauthorised operation he had been running outside official channels."},
+
+{id:4,title:"SIGNAL LOST — BUNKER ECHO",setting:"Decommissioned nuclear-era bunker — deep in no-man's land",victim:"Engineer Pris Wolen",victimRole:"Communications Specialist",
+summary:"A distress signal from Bunker Echo cuts out mid-transmission. When a recovery team reaches the sealed facility, they find Engineer Wolen dead at her radio console — blunt force trauma to the back of the skull. The bunker had been sealed from the inside for 14 days. All four other occupants claim they were asleep. But Wolen had been hiding a secret inside her routine broadcasts — a Morse code signal embedded in the dead air between transmissions. When decoded, it reads: 'Spy among us. It is the medic. Tell command.'",
+clues:["A wrench was found wiped clean — but trace iron residue remains inside one suspect's gloves.","A hidden transmitter was discovered concealed inside a sealed medical supply kit.","Wolen's final meal ration had been laced with a sedative — only the medic distributed rations.","Transmission logs show encrypted signals sent during one suspect's designated night watch."],
+suspects:[{name:"Ankush",role:"Bunker Medic",motive:"A planted enemy spy. Wolen had cracked his hidden transmissions and was about to broadcast proof to command. He had to stop her."},{name:"Niladri",role:"Bunker Engineer",motive:"Had a bitter rivalry with Wolen over a post-mission promotion both were competing for."},{name:"Anubhav",role:"Recon Scout",motive:"Claimed Wolen had filed a misconduct report against him before the mission."},{name:"Andy",role:"Bunker Commander",motive:"Wolen had discovered anomalies buried deep in his mission authorisation logs."}],
+answer:"ankush",explanation:"ANKUSH is the killer. Wolen's dying Morse message names him directly: 'the medic.' The hidden transmitter was inside his medical kit — the one place in the bunker no one else would ever search. As the distributor of all rations, he laced Wolen's food with sedative to slow her reactions before striking. The iron residue inside his gloves matches the wrench. He was a planted spy and Wolen had exposed him."},
+
+{id:5,title:"THE CURATOR'S LAST EXHIBIT",setting:"Abandoned pre-collapse museum — at the titan territory border",victim:"Curator Helda Foss",victimRole:"Archivist and Secret Evidence Keeper",
+summary:"Curator Foss had spent years secretly archiving documented evidence of war crimes committed during the fall of Wall Maria — names, unit numbers, photographs, buried inside legitimate museum exhibit labels. She is found dead in a locked exhibit hall, a cup of poisoned tea beside her. No forced entry. She had one private visitor that evening. The visitor signed in, but the name is deliberately smudged. Foss, however, had anticipated betrayal. She hid a cipher across twelve exhibit labels. When decoded, it spells out a single name: A-N-U-B-H-A-V.",
+clues:["The poison was derived from a plant found only in the northern settlements — one suspect's home region.","The sign-in book shows pen pressure consistent with a left-handed writer — one suspect is left-handed.","A photograph in Foss's personal album shows a young soldier in the background — one suspect, years ago.","The poisoned tea set came from the guest quarters — accessible to only one suspect that evening."],
+suspects:[{name:"Anubhav",role:"Former Wall Soldier, now a Diplomat",motive:"His name and unit number appear directly in Foss's war crimes archive. He visited to destroy it — and had to destroy her too."},{name:"Ankush",role:"Museum Restoration Expert",motive:"Had been hired to restore exhibits, giving him unrestricted facility access for weeks."},{name:"Andy",role:"Military Liaison Officer",motive:"Was officially assigned to protect the museum — but carried secrets of his own."},{name:"Niladri",role:"Government Archivist",motive:"Wanted Foss's evidence archive for personal political blackmail leverage."}],
+answer:"anubhav",explanation:"ANUBHAV killed Curator Foss — and she knew he would come. The cipher she encoded across twelve exhibit labels spells his name with deliberate precision. He is left-handed, matches the pen pressure in the sign-in book. The poison plant grows only in the northern settlements where he was raised. And the photograph in Foss's album places his face at the Wall Maria incident she was documenting. He came to erase his past and poisoned the one person who had preserved it."},
+
+{id:6,title:"RED MIST — VESSEL KIRA",setting:"Decommissioned offshore research vessel — fog-covered open sea",victim:"Captain Ludo Renn",victimRole:"Vessel Commander and Black Market Auctioneer",
+summary:"The Kira drifts into port with no one at the helm and all lights off. Captain Renn is found in his private quarters — drowned, despite the ship being miles from open water. Someone held him face-down in the vessel's internal water storage tank. Renn had been running a secret auction of stolen bioweapon vials aboard the ship. One buyer paid in full and received nothing. The ship's log records a violent confrontation the night before the vessel went dark — with a passenger listed only as 'A.K.'",
+clues:["The initials A.K. match one suspect's full name precisely.","Wet bootprints trail through the cargo corridor — the size matches one suspect's documented footwear.","A bid receipt recovered from the captain's personal safe is signed with a nickname only one suspect uses.","A dock worker places one suspect boarding the vessel alone the night Renn was killed."],
+suspects:[{name:"Ankush",role:"Black Market Buyer",motive:"Paid a significant sum for bioweapon vials at Renn's auction. Renn sold them to a higher bidder at the last moment. Initials A.K. match him exactly."},{name:"Andy",role:"Undercover Intelligence Agent",motive:"Had been tracking Renn's operation for months — and things may have gone wrong."},{name:"Niladri",role:"Vessel Maintenance Engineer",motive:"Renn had withheld his pay for over four months of work."},{name:"Anubhav",role:"Rival Black Market Dealer",motive:"Wanted Renn's full buyer client list for himself."}],
+answer:"ankush",explanation:"ANKUSH drowned Captain Renn. His initials A.K. are logged in the ship's confrontation record. The dock worker places him boarding alone that night. His nickname is on the bid receipt in the captain's safe. Wet bootprints in the cargo corridor match his size. He had paid for bioweapon vials that Renn sold to a higher bidder at the last second — and he made Renn pay for that betrayal in the ship's water tank."},
+
+{id:7,title:"THE IVORY TOWER — FLOOR ZERO",setting:"Collapsed pre-war government intelligence headquarters — city ruins",victim:"Director Elara Voss",victimRole:"Head of the Secret Intelligence Division",
+summary:"Director Voss ran the most classified intelligence network in the known world. She is found dead in the sub-basement of her own headquarters — a single gunshot wound, no shell casing recovered. The building had been in lockdown. Only four of her most trusted field agents held the clearance to access that sublevel. Voss, however, had anticipated this possibility. She prepared an encrypted final briefing — to be decoded only in the event of her murder by an insider. When unlocked using her personal cipher key, the message reads: 'My killer is NILADRI. He found the archive that documents his real identity — a sleeper agent placed inside this division eleven years ago. He could not allow it to surface.'",
+clues:["The shot trajectory indicates the shooter stood at exactly the same height as one suspect.","A forged identity document found in the Director's personal safe bears one suspect's photograph.","One suspect's personnel file contains an unexplained eleven-year gap that has never been investigated.","Partially recovered security footage shows a figure in a standard-issue field coat matching one suspect's build precisely."],
+suspects:[{name:"Niladri",role:"Senior Field Agent",motive:"Voss's archive documented his true identity as a foreign sleeper agent placed eleven years ago. He killed her to bury the truth permanently."},{name:"Andy",role:"Deputy Director",motive:"Was the direct successor to Voss's position and stood to gain everything from her death."},{name:"Anubhav",role:"Field Operative",motive:"Voss had placed him under suspension pending a serious misconduct investigation."},{name:"Ankush",role:"Intelligence Analyst",motive:"Had learned that Voss was planning to dissolve his entire department."}],
+answer:"niladri",explanation:"NILADRI is the killer. Director Voss left her own encrypted accusation naming him explicitly. The forged identity document in her personal safe bears his photograph — physical proof of his origin as a foreign sleeper agent. His personnel file carries an eleven-year gap matching exactly the period of his placement. The security footage places his build at the scene. He had spent over a decade embedded inside the division — and when Voss found the archive, he had only one option left."}
+];
+
+let solved=JSON.parse(localStorage.getItem('sarthak_solved')||'[]');
+let current=null;
+
+function updateProgress(){
+  const n=solved.length;
+  document.getElementById('solvedCount').textContent=n;
+  document.getElementById('progFill').style.width=(n/7*100)+'%';
+  const msgs=["Keep digging, Detective.","One down. Six shadows remain.","The pattern is forming.","Halfway — don't lose the thread.","Five closed. Two remain.","One last case. Finish it.","All cases closed. Justice served, Detective Das. Happy Birthday."];
+  document.getElementById('progText').textContent=n+' of 7 cases solved — '+(msgs[n]||'');
+}
+
+function buildGrid(){
+  const g=document.getElementById('caseGrid');g.innerHTML='';
+  CASES.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='case-btn'+(solved.includes(c.id)?' solved':'');
+    b.textContent='CASE #'+c.id;
+    b.onclick=()=>loadCase(c.id);
+    g.appendChild(b);
+  });
+}
+
+function loadCase(id){
+  current=CASES.find(c=>c.id===id);
+  document.querySelectorAll('.case-btn').forEach((b,i)=>{b.classList.toggle('active',CASES[i].id===id);});
+  const c=current;const isSolved=solved.includes(id);
+  const cluesHTML=c.clues.map(cl=>`<div class="clue-item">▸ ${cl}</div>`).join('');
+  const suspectsHTML=c.suspects.map(s=>`<div class="suspect-card"><div class="suspect-name">${s.name}</div><div class="suspect-role">${s.role}</div><div class="suspect-motive">${s.motive}</div></div>`).join('');
+  let solvedBanner='';
+  if(isSolved){
+    const killer=c.suspects.find(s=>s.name.toLowerCase()===c.answer);
+    solvedBanner=`<div class="verdict correct" style="display:block;"><span class="verdict-icon">✔</span><div class="verdict-title">// CASE CLOSED //</div><div class="verdict-text">This case has already been solved, Detective.</div><div class="reveal-box"><b>THE KILLER:</b> ${killer.name}<br><br>${c.explanation}</div></div>`;
+  }
+  document.getElementById('caseDisplay').innerHTML=`
+    <div class="panel">
+      <div class="panel-label">// Case File #${c.id}</div>
+      <div class="case-title">${c.title}</div>
+      <div class="case-meta">SETTING: ${c.setting}<br>VICTIM: ${c.victim} — ${c.victimRole}</div>
+      <div class="case-summary">${c.summary}</div>
+    </div>
+    <div class="panel" style="border-left-color:var(--amber);">
+      <div class="panel-label" style="color:var(--amber);">// Evidence & Clues</div>
+      ${cluesHTML}
+    </div>
+    <div class="panel" style="border-left-color:#223030;">
+      <div class="panel-label" style="color:#445050;">// Suspects</div>
+      <div class="suspects-grid">${suspectsHTML}</div>
+    </div>
+    ${solvedBanner}
+    ${!isSolved?`
+    <div class="input-panel">
+      <span class="input-label">// Submit Your Verdict — Name the killer</span>
+      <input class="answer-input" id="answerInput" type="text" placeholder="Enter suspect name..." autocomplete="off"/>
+      <button class="submit-btn" onclick="checkAnswer()">▶ FILE VERDICT</button>
+    </div>
+    <div class="verdict" id="verdictBox"></div>`:''}
+  `;
+  if(!isSolved){
+    document.getElementById('answerInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer();});
+  }
+  window.scrollTo({top:document.getElementById('caseDisplay').offsetTop-20,behavior:'smooth'});
+}
+
+function checkAnswer(){
+  const input=document.getElementById('answerInput');
+  const box=document.getElementById('verdictBox');
+  const val=input.value.trim().toLowerCase();
+  const c=current;
+  if(!val)return;
+  if(val===c.answer){
+    const killer=c.suspects.find(s=>s.name.toLowerCase()===c.answer);
+    box.className='verdict correct';box.style.display='block';
+    box.innerHTML=`<span class="verdict-icon">✔</span><div class="verdict-title">// CASE CLOSED — CORRECT //</div><div class="verdict-text">Outstanding deduction, Detective Das.</div><div class="reveal-box"><b>THE KILLER:</b> ${killer.name}<br><br>${c.explanation}</div>`;
+    if(!solved.includes(c.id)){solved.push(c.id);localStorage.setItem('sarthak_solved',JSON.stringify(solved));}
+    updateProgress();buildGrid();
+    document.querySelectorAll('.case-btn')[CASES.findIndex(x=>x.id===c.id)].classList.add('solved');
+  } else {
+    box.className='verdict wrong';box.style.display='block';
+    box.innerHTML=`<span class="verdict-icon">✖</span><div class="verdict-title">// INCORRECT VERDICT //</div><div class="verdict-text">Wrong suspect, Detective. Re-examine the evidence. The answer is in the details.</div>`;
+    input.value='';input.focus();
+  }
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+updateProgress();buildGrid();
+</script>
+</body>
+</html>
